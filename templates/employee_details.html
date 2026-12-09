@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ employee.emp_name }} · HR Analytics{% endblock %}
+{% block page_heading %}Employee details{% endblock %}
+{% block content %}
+<div class="page-intro">
+    <div>
+        <p class="muted">Employee #{{ employee.emp_id }}</p>
+        <h2 class="section-title">{{ employee.emp_name }}</h2>
+    </div>
+    <a class="button light" href="{{ url_for('edit_employee', emp_id=employee.emp_id) }}">Edit employee</a>
+</div>
+<section class="detail-grid">
+    <div class="detail-item">
+        <span>Department</span>
+        <strong>{{ employee.department or "—" }}</strong>
+    </div>
+    <div class="detail-item">
+        <span>Job role</span>
+        <strong>{{ employee.job_role }}</strong>
+    </div>
+    <div class="detail-item">
+        <span>Hire date</span>
+        <strong>{{ employee.hire_date }}</strong>
+    </div>
+    <div class="detail-item">
+        <span>Status</span>
+        <strong><span class="badge {{ employee.status|lower }}">{{ employee.status }}</span></strong>
+    </div>
+</section>
+<div class="content-grid two"><div class="panel"><h2>Attendance records</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Status</th></tr></thead><tbody>{% for row in attendance %}<tr><td>{{ row.date }}</td><td><span class="badge {{ row.status|lower }}">{{ row.status }}</span></td></tr>{% else %}<tr><td colspan="2" class="empty">No records.</td></tr>{% endfor %}</tbody></table></div></div><div class="panel"><h2>Performance reviews</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Rating</th></tr></thead><tbody>{% for row in performance %}<tr><td>{{ row.review_date }}</td><td class="rating">★ {{ row.rating }}</td></tr>{% else %}<tr><td colspan="2" class="empty">No reviews.</td></tr>{% endfor %}</tbody></table></div></div></div>
+{% endblock %}

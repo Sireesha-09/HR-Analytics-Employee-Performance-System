@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Analytics · HR Analytics{% endblock %}
+{% block page_heading %}Analytics{% endblock %}
+{% block content %}
+<div class="page-intro"><p class="muted">Explore workforce, attendance, performance, and salary patterns.</p></div>
+<section class="content-grid two"><div class="panel"><h2>Employees by department</h2><div class="chart-box"><canvas id="deptChart"></canvas></div></div><div class="panel"><h2>Employee status</h2><div class="chart-box"><canvas id="statusChart"></canvas></div></div><div class="panel"><h2>Attendance performance</h2><div class="chart-box"><canvas id="attendanceChart"></canvas></div></div><div class="panel"><h2>Performance ranking</h2><div class="chart-box"><canvas id="performanceChart"></canvas></div></div><div class="panel"><h2>Average salary by department</h2><div class="chart-box"><canvas id="salaryChart"></canvas></div></div></section>
+{% endblock %}
+{% block scripts %}<script>
+const blue="#2563eb", teal="#14b8a6", amber="#f59e0b", purple="#8b5cf6";
+function bar(id, labels, data, color, beginAtZero=true) { new Chart(document.getElementById(id), {type:"bar",data:{labels:labels,datasets:[{data:data,backgroundColor:color,borderRadius:7}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:beginAtZero}}}}); }
+bar("deptChart", {{ by_department|map(attribute="label")|list|tojson }}, {{ by_department|map(attribute="value")|list|tojson }}, blue);
+new Chart(document.getElementById("statusChart"), {type:"doughnut",data:{labels:{{ by_status|map(attribute="label")|list|tojson }},datasets:[{data:{{ by_status|map(attribute="value")|list|tojson }},backgroundColor:[teal,amber,purple],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:"65%",plugins:{legend:{position:"bottom"}}}});
+bar("attendanceChart", {{ attendance_data|map(attribute="label")|list|tojson }}, {{ attendance_data|map(attribute="value")|list|tojson }}, teal);
+bar("performanceChart", {{ performance_data|map(attribute="label")|list|tojson }}, {{ performance_data|map(attribute="value")|list|tojson }}, purple);
+bar("salaryChart", {{ salary_data|map(attribute="label")|list|tojson }}, {{ salary_data|map(attribute="value")|list|tojson }}, amber);
+</script>{% endblock %}

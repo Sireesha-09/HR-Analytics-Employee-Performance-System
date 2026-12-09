@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Add Salary · HR Analytics{% endblock %}
+{% block page_heading %}Add or update salary{% endblock %}
+{% block content %}
+<div class="form-card panel">
+    <p class="muted">Saving an existing employee updates their current salary.</p>
+    <form method="post" class="form-grid">
+        <label>Employee
+            <select name="emp_id" required>
+                <option value="">Select employee</option>
+                {% for employee in employees %}
+                    <option value="{{ employee.emp_id }}">{{ employee.emp_name }} (#{{ employee.emp_id }})</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Salary amount
+            <input type="number" name="amount" min="0" step="0.01" required>
+        </label>
+        <div class="form-actions">
+            <a class="button light" href="{{ url_for('salary') }}">Cancel</a>
+            <button class="button primary">Save salary</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

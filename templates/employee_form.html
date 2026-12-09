@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit" if employee else "Add" }} Employee · HR Analytics{% endblock %}
+{% block page_heading %}{{ "Edit employee" if employee else "Add employee" }}{% endblock %}
+{% block content %}
+<div class="form-card panel"><p class="muted">Keep employee information accurate and up to date.</p><form method="post" class="form-grid">
+<label>Employee ID<input type="number" name="emp_id" value="{{ employee.emp_id if employee else '' }}" {% if employee %}readonly{% endif %} required></label>
+<label>Employee name<input type="text" name="emp_name" value="{{ employee.emp_name if employee else '' }}" required></label>
+<label>Department<select name="dept_id" required><option value="">Select department</option>{% for department in departments %}<option value="{{ department.dept_id }}" {% if employee and employee.dept_id == department.dept_id %}selected{% endif %}>{{ department.dept_name }}</option>{% endfor %}</select></label>
+<label>Job role<input type="text" name="job_role" value="{{ employee.job_role if employee else '' }}" required></label>
+<label>Hire date<input type="date" name="hire_date" value="{{ employee.hire_date if employee else '' }}" required></label>
+<label>Status<select name="status" required>{% for value in ["Active", "Inactive", "Resigned"] %}<option value="{{ value }}" {% if employee and employee.status == value %}selected{% endif %}>{{ value }}</option>{% endfor %}</select></label>
+<div class="form-actions"><a class="button light" href="{{ url_for('employees') }}">Cancel</a><button class="button primary" type="submit">Save employee</button></div>
+</form></div>
+{% endblock %}

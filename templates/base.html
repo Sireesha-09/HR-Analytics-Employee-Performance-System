@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}HR Analytics{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark">HR</div>
+                <div>
+                    <strong>HR Analytics</strong>
+                    <small>People intelligence</small>
+                </div>
+            </div>
+            <nav class="nav">
+                <a class="{% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">⌂ <span>Dashboard</span></a>
+                <a class="{% if request.endpoint in ['employees', 'add_employee', 'edit_employee', 'employee_details'] %}active{% endif %}" href="{{ url_for('employees') }}">♙ <span>Employees</span></a>
+                <a class="{% if request.endpoint in ['attendance', 'add_attendance'] %}active{% endif %}" href="{{ url_for('attendance') }}">◷ <span>Attendance</span></a>
+                <a class="{% if request.endpoint in ['performance', 'add_performance'] %}active{% endif %}" href="{{ url_for('performance') }}">★ <span>Performance</span></a>
+                <a class="{% if request.endpoint in ['salary', 'add_salary'] %}active{% endif %}" href="{{ url_for('salary') }}">₹ <span>Salary</span></a>
+                <a class="{% if request.endpoint == 'analytics' %}active{% endif %}" href="{{ url_for('analytics') }}">◈ <span>Analytics</span></a>
+                <a class="{% if request.endpoint == 'search' %}active{% endif %}" href="{{ url_for('search') }}">⌕ <span>Search</span></a>
+            </nav>
+            <div class="sidebar-bottom">
+                <div class="user-mini">
+                    <div class="avatar">{{ session.get('admin_username', 'A')[0]|upper }}</div>
+                    <div><strong>{{ session.get('admin_username', 'Admin') }}</strong><small>Administrator</small></div>
+                </div>
+                <a class="logout-link" href="{{ url_for('logout') }}">↪ <span>Logout</span></a>
+            </div>
+        </aside>
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">People operations</p>
+                    <h1>{% block page_heading %}Overview{% endblock %}</h1>
+                </div>
+                <div class="topbar-date">{{ current_year }} · HR workspace</div>
+            </header>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-stack">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    <script>
+        document.querySelectorAll("[data-confirm]").forEach(function (form) {
+            form.addEventListener("submit", function (event) {
+                if (!confirm(form.dataset.confirm)) event.preventDefault();
+            });
+        });
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

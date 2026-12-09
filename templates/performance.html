@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Performance · HR Analytics{% endblock %}
+{% block page_heading %}Performance{% endblock %}
+{% block content %}
+<div class="page-intro"><p class="muted">Review employee performance and rankings.</p><a class="button primary" href="{{ url_for('add_performance') }}">＋ Add review</a></div>
+<div class="panel"><div class="panel-heading"><div><h2>Employee rankings</h2><p class="muted">Based on average rating</p></div></div><div class="table-wrap"><table><thead><tr><th>Rank</th><th>Employee</th><th>Job role</th><th>Average rating</th><th>Reviews</th></tr></thead><tbody>{% for row in rankings %}<tr><td><div class="rank">{{ loop.index }}</div></td><td><strong>{{ row.emp_name }}</strong></td><td>{{ row.job_role }}</td><td class="rating">{% if row.average_rating %}★ {{ row.average_rating }} / 5{% else %}—{% endif %}</td><td>{{ row.review_count }}</td></tr>{% endfor %}</tbody></table></div></div>
+<div class="panel"><div class="panel-heading"><h2>Review records</h2></div><div class="table-wrap"><table><thead><tr><th>Employee</th><th>Review date</th><th>Rating</th></tr></thead><tbody>{% for row in records %}<tr><td>{{ row.emp_name }}</td><td>{{ row.review_date }}</td><td class="rating">★ {{ row.rating }}</td></tr>{% else %}<tr><td colspan="3" class="empty">No performance reviews yet.</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

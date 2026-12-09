@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Error {{ code }} · HR Analytics{% endblock %}
+{% block page_heading %}Something needs attention{% endblock %}
+{% block content %}
+<div class="empty-state panel">
+    <div class="error-code">{{ code }}</div>
+    <h2>{{ message }}</h2>
+    <a class="button primary" href="{{ url_for('dashboard') }}">Return to dashboard</a>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login · HR Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="login-page">
+    <div class="login-card">
+        <div class="brand-mark large">HR</div>
+        <p class="eyebrow">Secure workspace</p>
+        <h1>Welcome back</h1>
+        <p class="muted">Sign in to manage employee insights.</p>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}
+        {% endwith %}
+        <form method="post" class="form-stack">
+            <label>Username<input type="text" name="username" required autofocus></label>
+            <label>Password<input type="password" name="password" required></label>
+            <button class="button primary wide" type="submit">Sign in</button>
+        </form>
+        <p class="login-hint">Default first-run login: <strong>admin</strong> / <strong>admin123</strong></p>
+    </div>
+</body>
+</html>

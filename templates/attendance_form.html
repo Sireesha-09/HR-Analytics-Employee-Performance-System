@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Add Attendance · HR Analytics{% endblock %}
+{% block page_heading %}Add attendance{% endblock %}
+{% block content %}
+<div class="form-card panel"><p class="muted">Record whether an employee was present or absent.</p><form method="post" class="form-grid"><label>Employee<select name="emp_id" required><option value="">Select employee</option>{% for employee in employees %}<option value="{{ employee.emp_id }}">{{ employee.emp_name }} (#{{ employee.emp_id }})</option>{% endfor %}</select></label><label>Date<input type="date" name="date" required></label><label>Status<select name="status" required><option value="Present">Present</option><option value="Absent">Absent</option></select></label><div class="form-actions"><a class="button light" href="{{ url_for('attendance') }}">Cancel</a><button class="button primary">Save record</button></div></form></div>{% endblock %}

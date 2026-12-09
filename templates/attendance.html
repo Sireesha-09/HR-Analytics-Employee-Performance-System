@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Attendance · HR Analytics{% endblock %}
+{% block page_heading %}Attendance{% endblock %}
+{% block content %}
+<div class="page-intro"><p class="muted">Track presence and attendance trends.</p><a class="button primary" href="{{ url_for('add_attendance') }}">＋ Add attendance</a></div>
+<div class="panel"><div class="panel-heading"><div><h2>Attendance summary</h2><p class="muted">Sorted by attendance percentage</p></div></div><div class="table-wrap"><table><thead><tr><th>Employee</th><th>Present days</th><th>Absent days</th><th>Attendance</th></tr></thead><tbody>{% for row in summary %}<tr><td><strong>{{ row.emp_name }}</strong></td><td>{{ row.present_days }}</td><td>{{ row.absent_days }}</td><td><div class="progress-line"><span style="width: {{ row.attendance_percentage }}%"></span></div><strong>{{ row.attendance_percentage }}%</strong></td></tr>{% else %}<tr><td colspan="4" class="empty">No employees found.</td></tr>{% endfor %}</tbody></table></div></div>
+<div class="panel"><div class="panel-heading"><h2>Recent records</h2></div><div class="table-wrap"><table><thead><tr><th>Employee</th><th>Date</th><th>Status</th></tr></thead><tbody>{% for row in records %}<tr><td>{{ row.emp_name }}</td><td>{{ row.date }}</td><td><span class="badge {{ row.status|lower }}">{{ row.status }}</span></td></tr>{% else %}<tr><td colspan="3" class="empty">No attendance records yet.</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

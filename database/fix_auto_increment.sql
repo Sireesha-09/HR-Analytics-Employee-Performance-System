@@ -1,0 +1,12 @@
+USE hr_analytics;
+
+
+
+ALTER TABLE attendance
+    MODIFY att_id INT NOT NULL AUTO_INCREMENT;
+
+ALTER TABLE performance
+    MODIFY perf_id INT NOT NULL AUTO_INCREMENT;
+
+ALTER TABLE salary
+    MODIFY sal_id INT NOT NULL AUTO_INCREMENT;

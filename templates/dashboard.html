@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · HR Analytics{% endblock %}
+{% block page_heading %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-intro"><div><p class="muted">A current view of your workforce.</p></div><a class="button primary" href="{{ url_for('add_employee') }}">＋ Add employee</a></div>
+<section class="stat-grid">
+    <div class="stat-card blue"><span>Total employees</span><strong>{{ stats.total_employees }}</strong><small>Across all departments</small></div>
+    <div class="stat-card green"><span>Active employees</span><strong>{{ stats.active_employees }}</strong><small>Currently active</small></div>
+    <div class="stat-card amber"><span>Attrition rate</span><strong>{{ stats.attrition_rate }}%</strong><small>Inactive and resigned</small></div>
+    <div class="stat-card purple"><span>Average salary</span><strong>₹{{ "{:,.0f}".format(salary_stats.average_salary or 0) }}</strong><small>Across salary records</small></div>
+</section>
+<section class="content-grid two">
+    <div class="panel"><div class="panel-heading"><div><h2>Employees by department</h2><p class="muted">Distribution across teams</p></div></div><div class="chart-box"><canvas id="departmentChart"></canvas></div></div>
+    <div class="panel"><div class="panel-heading"><div><h2>Employee status</h2><p class="muted">Current workforce mix</p></div></div><div class="chart-box small-chart"><canvas id="statusChart"></canvas></div></div>
+</section>
+<section class="content-grid two">
+    <div class="panel"><div class="panel-heading"><div><h2>Top performers</h2><p class="muted">Highest average review ratings</p></div><a href="{{ url_for('performance') }}">View all →</a></div>
+        {% if top_performers %}<div class="mini-list">{% for item in top_performers %}<div class="mini-row"><div class="rank">{{ loop.index }}</div><div class="grow"><strong>{{ item.emp_name }}</strong><small>{{ item.job_role }}</small></div><strong class="rating">★ {{ item.average_rating }}</strong></div>{% endfor %}</div>{% else %}<div class="empty">No performance reviews yet.</div>{% endif %}
+    </div>
+    <div class="panel highlight-panel"><span class="eyebrow">Highest rated employee</span>{% if top_performer %}<h2>{{ top_performer.emp_name }}</h2><div class="big-rating">★ {{ top_performer.average_rating }}<small> average rating</small></div>{% else %}<h2>No data yet</h2><p class="muted">Add a performance review to see this card.</p>{% endif %}<div class="salary-highlight"><span>Highest salary</span><strong>₹{{ "{:,.0f}".format(salary_stats.highest_salary or 0) }}</strong></div></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+const palette = ["#2563eb", "#14b8a6", "#f59e0b", "#8b5cf6", "#ec4899", "#64748b"];
+new Chart(document.getElementById("departmentChart"), {type:"bar", data:{labels:{{ departments|map(attribute="department")|list|tojson }}, datasets:[{label:"Employees", data:{{ departments|map(attribute="employee_count")|list|tojson }}, backgroundColor:"#2563eb", borderRadius:8}]}, options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});
+new Chart(document.getElementById("statusChart"), {type:"doughnut", data:{labels:{{ status_counts|map(attribute="status")|list|tojson }}, datasets:[{data:{{ status_counts|map(attribute="total")|list|tojson }}, backgroundColor:palette, borderWidth:0}]}, options:{responsive:true, maintainAspectRatio:false, cutout:"68%", plugins:{legend:{position:"bottom"}}}});
+</script>
+{% endblock %}
